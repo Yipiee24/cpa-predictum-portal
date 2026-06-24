@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Analytics | CPA Portal</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --input-bg: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+            color: var(--text-main);
+        }
+
+        /* Nav Back Button */
+        .top-left-back {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .top-left-back:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(-5px);
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Form Styling */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+
+        .form-group { margin-bottom: 24px; }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border);
+            background: var(--input-bg);
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Custom Radio & Checkbox Tiles */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .option-tile {
+            position: relative;
+            background: var(--input-bg);
+            border: 1.5px solid var(--border);
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: flex-start;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .option-tile div { line-height: 1.3; }
+
+        .option-tile small {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 400;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .option-tile:hover {
+            border-color: #cbd5e1;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 2px;
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Checked State Simulation for Tiles */
+        .option-tile:has(input:checked) {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.04);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+        }
+
+        /* Result Section */
+        .result {
+            margin-top: 40px;
+            padding: 30px;
+            border-radius: 20px;
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .score-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .report-item {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .report-item strong {
+            display: block;
+            color: var(--text-main);
+            font-size: 14px;
+            margin-top: 4px;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        .tips {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .tip-bullet {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover { color: var(--primary); }
+
+        @media (max-width: 640px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            .container { padding: 30px 20px; }
+            .top-left-back { top: 15px; left: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="/dashboard" class="top-left-back">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+    </svg>
+    Back to Dashboard
+</a>
+
+<div class="container">
+    <div class="header-section">
+        <h1>Study Habits Evaluation</h1>
+        <p class="subtitle">Personalized academic diagnostics to optimize your path toward the CPA license.</p>
+    </div>
+
+    <form id="studyForm">
+        <div class="section-label">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+            Academic Profile
+        </div>
+        
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Name as per registration" required>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label for="yearLevel">Academic Standing</label>
+                <select id="yearLevel" required>
+                    <option value="" disabled selected>Select Level</option>
+                    <option value="1">1st Year</option>
+                    <option value="2">2nd Year</option>
+                    <option value="3">3rd Year</option>
+                    <option value="4">4th Year / Graduating</option>
+                    <option value="5">CPA Reviewee</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="gwa">Academic GWA</label>
+                <input type="number" id="gwa" step="0.01" min="1.0" max="100" placeholder="e.g. 1.25 or 88" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="focusSubject">High-Priority Subject</label>
+            <select id="focusSubject" required>
+                <option value="" disabled selected>Select your current focus</option>
+                <option value="FAR">Financial Accounting & Reporting (FAR)</option>
+                <option value="AFAR">Advanced Financial Accounting (AFAR)</option>
+                <option value="AUD">Auditing</option>
+                <option value="TAX">Taxation</option>
+                <option value="MAS">Management Advisory Services (MAS)</option>
+                <option value="RFBT">Regulatory Framework (RFBT)</option>
+            </select>
+        </div>
+
+        <div class="section-label">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71V3.5z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0z"/></svg>
+            Study Behavior
+        </div>
+
+        <div class="form-group">
+            <label>Daily Study Commitment</label>
+            <div class="options-grid">
+                <label class="option-tile"><input type="radio" name="hours" value="0" required> <div>< 1 Hour</div></label>
+                <label class="option-tile"><input type="radio" name="hours" value="1"> <div>1–2 Hours</div></label>
+                <label class="option-tile"><input type="radio" name="hours" value="2"> <div>3–4 Hours</div></label>
+                <label class="option-tile"><input type="radio" name="hours" value="3"> <div>4+ Hours</div></label>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>Routine Structure</label>
+                <select id="schedule" required>
+                    <option value="" disabled selected>Plan Type</option>
+                    <option value="0">No fixed schedule</option>
+                    <option value="1">Flexible/Loose</option>
+                    <option value="2">Rigid Schedule</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Focus Capability</label>
+                <select id="focus" required>
+                    <option value="" disabled selected>Concentration</option>
+                    <option value="0">Easily Distracted</option>
+                    <option value="1">Moderately Focused</option>
+                    <option value="2">High Flow State</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Learning Methodologies (Select all that apply)</label>
+            <div class="options-grid">
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Active Recall</strong><small>Testing yourself via memory</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Spaced Repetition</strong><small>Reviewing at intervals (Anki)</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Feynman Technique</strong><small>Explaining concepts simply</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Practice Bank Drill</strong><small>Solving 50+ MCQs daily</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Mind Mapping</strong><small>Visualizing FAR/AFAR links</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Video Lectures</strong><small>Pre-recorded review classes</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Group Study</strong><small>Peer-to-peer discussion</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Interleaving</strong><small>Mixing different subjects</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="1"> 
+                    <div><strong>Zero-In Journal</strong><small>Tracking recurring mistakes</small></div>
+                </label>
+                <label class="option-tile">
+                    <input type="checkbox" class="method" value="0"> 
+                    <div><strong>Passive Reading</strong><small>Highlighting/Re-reading only</small></div>
+                </label>
+            </div>
+        </div>
+
+        <button type="submit">Generate Efficiency Report</button>
+    </form>
+
+    <div class="result" id="resultBox">
+        <div id="badge" class="score-badge"></div>
+        <div class="score-title" id="scoreText"></div>
+        
+        <div class="report-grid">
+            <div class="report-item">STUDENT<strong><span id="resName"></span></strong></div>
+            <div class="report-item">STANDING<strong><span id="resYear"></span></strong></div>
+            <div class="report-item">CURRENT GWA<strong><span id="resGwa"></span></strong></div>
+            <div class="report-item">FOCUS<strong><span id="resSubject"></span></strong></div>
+        </div>
+
+        <div class="tips" id="tipsText"></div>
+    </div>
+
+    <a href="/dashboard" class="back-link">Return to Candidate Dashboard</a>
+</div>
+
+<script>
+    const form = document.getElementById("studyForm");
+    const resultBox = document.getElementById("resultBox");
+    const scoreText = document.getElementById("scoreText");
+    const tipsText = document.getElementById("tipsText");
+    const badge = document.getElementById("badge");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const gwa = parseFloat(document.getElementById("gwa").value);
+        const year = document.getElementById("yearLevel").options[document.getElementById("yearLevel").selectedIndex].text;
+        const subject = document.getElementById("focusSubject").value;
+        const hours = parseInt(document.querySelector("input[name='hours']:checked").value);
+        const schedule = parseInt(document.getElementById("schedule").value);
+        const focus = parseInt(document.getElementById("focus").value);
+
+        let methods = 0;
+        document.querySelectorAll(".method:checked").forEach(cb => { methods += parseInt(cb.value); });
+
+        // Total points updated to reflect 9 positive methodologies + behavior inputs
+        const habitScore = hours + schedule + focus + methods;
+        const percentage = Math.round((habitScore / 16) * 100);
+
+        // Grade Logic
+        const isExcellentGwa = (gwa <= 1.75 || gwa >= 90);
+        const isStrugglingGwa = (gwa >= 3.0 && gwa <= 5.0) || (gwa < 75);
+
+        // Result Styling
+        if (percentage < 50) {
+            resultBox.style.background = "#fff1f2";
+            resultBox.style.border = "1px solid #fecaca";
+            scoreText.style.color = "#991b1b";
+            badge.style.background = "#ef4444";
+            badge.style.color = "#fff";
+            badge.innerText = "Critical Improvement Needed";
+        } else if (percentage < 75) {
+            resultBox.style.background = "#f0f9ff";
+            resultBox.style.border = "1px solid #bae6fd";
+            scoreText.style.color = "#075985";
+            badge.style.background = "#0ea5e9";
+            badge.style.color = "#fff";
+            badge.innerText = "Competent Standing";
+        } else {
+            resultBox.style.background = "#f0fdf4";
+            resultBox.style.border = "1px solid #bbf7d0";
+            scoreText.style.color = "#166534";
+            badge.style.background = "#22c55e";
+            badge.style.color = "#fff";
+            badge.innerText = "Optimal Performance";
+        }
+
+        let tips = [];
+        if (isExcellentGwa && percentage < 60) tips.push("High grades but low efficiency detected. Risk of <strong>burnout</strong> is high—automate your review using Spaced Repetition.");
+        if (isStrugglingGwa) tips.push("Prioritize <strong>Active Recall</strong> and <strong>Practice Bank Drills</strong> immediately to improve GWA.");
+        if (hours < 2) tips.push("CPA stamina requires 3-4 hours of consistent deep study daily.");
+        if (focus === 0) tips.push("Eliminate digital distractions and use 90-minute <strong>Deep Work</strong> blocks.");
+        if (methods < 4) tips.push("Your toolkit is limited. Incorporate <strong>Mind Mapping</strong> for complex AFAR/FAR topics.");
+
+        scoreText.innerHTML = `${percentage}% Efficiency Rating`;
+        document.getElementById("resName").innerText = name;
+        document.getElementById("resYear").innerText = year;
+        document.getElementById("resGwa").innerText = gwa;
+        document.getElementById("resSubject").innerText = subject;
+        
+        tipsText.innerHTML = tips.length ? "<strong>Strategic Recommendations:</strong><br>" + tips.map(t => `<div class="tip-bullet"><span>•</span><span>${t}</span></div>`).join("") : "<strong>Evaluation:</strong> Your study habits are perfectly optimized for Board Exam success!";
+
+        resultBox.style.display = "block";
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelLearnPredictum Admin Portal</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar { background-color: #2c3e50; border-bottom: 3px solid #1a252f; }
+        .container { margin-top: 30px; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 30px; }
+        .table thead { background-color: #34495e; color: white; }
+        .status-pass { color: #27ae60; font-weight: bold; }
+        .status-fail { color: #e74c3c; font-weight: bold; }
+        .section-header { border-left: 5px solid #3498db; padding-left: 15px; color: #2c3e50; }
+        .security-header { border-left: 5px solid #c0392b; padding-left: 15px; color: #c0392b; }
+        .feedback-header { border-left: 5px solid #f39c12; padding-left: 15px; color: #d35400; }
+        .badge-role { font-size: 0.75rem; padding: 5px 10px; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-person-badge-fill"></i> IntelLearnPredictum Admin Portal</a>
+        <div class="d-flex align-items-center">
+            <span class="navbar-text me-3 text-white">Welcome, <strong>{{ name }}</strong></span>
+            <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    
+    <!-- 1. Student Performance Overview -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card p-4">
+                <h2 class="mb-4 section-header">Student Performance Overview</h2>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Subject</th>
+                                <th>Score (%)</th>
+                                <th>Prediction</th>
+                                <th>Best Algorithm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in data %}
+                            <tr>
+                                <td><strong>{{ row.user }}</strong></td>
+                                <td>{{ row.subject }}</td>
+                                <td>{{ row.score }}%</td>
+                                <td>
+                                    <span class="{% if row.prediction == 'PASS' %}status-pass{% else %}status-fail{% endif %}">
+                                        {{ row.prediction }}
+                                    </span>
+                                </td>
+                                <td><span class="badge bg-secondary">{{ row.best_algorithm }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="text-center text-muted">No results found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Student Feedback & Suggestions (ADDED) -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card p-4">
+                <h2 class="mb-4 feedback-header"><i class="bi bi-chat-left-dots-fill"></i> Student Feedback & Suggestions</h2>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead class="table-warning text-dark">
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject Context</th>
+                                <th>Message</th>
+                                <th>Submitted On</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for fb in feedback_data %}
+                            <tr>
+                                <td><strong>{{ fb.user }}</strong></td>
+                                <td><span class="badge bg-light text-dark border">{{ fb.subject }}</span></td>
+                                <td style="max-width: 400px; font-style: italic;">"{{ fb.message }}"</td>
+                                <td><small class="text-muted">{{ fb.timestamp }}</small></td>
+                                <td>
+                                    <!-- Use a generic route or update app.py to handle feedback deletion if needed -->
+                                    <form action="/delete_feedback/{{ fb.id }}" method="POST" onsubmit="return confirm('Archive this feedback?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-archive"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="text-center text-muted">No student feedback submitted yet.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Registered Users -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="section-header mb-0">Registered Users</h2>
+                    <span class="badge bg-primary">{{ users|length }} Total Accounts</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Role</th>
+                                <th>Registration Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td><strong>{{ user.fullname }}</strong></td>
+                                <td>{{ user.email }}</td>
+                                <td>
+                                    <span class="badge rounded-pill bg-info text-dark badge-role">{{ user.role }}</span>
+                                </td>
+                                <td>{{ user.reg_date }}</td>
+                                <td>
+                                    {% if user.is_active %}
+                                    <span class="text-success"><i class="bi bi-check-circle-fill"></i> Active</span>
+                                    {% else %}
+                                    <span class="text-muted"><i class="bi bi-x-circle"></i> Pending</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal{{ loop.index }}">
+                                            <i class="bi bi-pencil"></i>
+                                        </button>
+                                        
+                                        <form action="/delete_user/{{ user.email }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Edit User Modal -->
+                            <div class="modal fade" id="editModal{{ loop.index }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <form action="/edit_user/{{ user.email }}" method="POST">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Edit User: {{ user.fullname }}</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="mb-3">
+                                                    <label class="form-label">Full Name</label>
+                                                    <input type="text" name="name" class="form-control" value="{{ user.fullname }}" required>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <label class="form-label">Password</label>
+                                                    <input type="password" name="password" class="form-control" placeholder="Leave blank to keep current">
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% else %}
+                            <tr><td colspan="6" class="text-center text-muted">No registered users found.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Cybersecurity & System Audit -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3 class="security-header mb-0"><i class="bi bi-shield-check"></i> Cybersecurity & System Audit</h3>
+                    <div class="d-flex gap-2">
+                        <button onclick="window.print()" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-file-earmark-pdf"></i> Export Report
+                        </button>
+                        <form action="/clear_logs" method="POST">
+                            <button type="submit" class="btn btn-sm btn-outline-secondary">Clear Audit Trail</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="row mb-4 text-center">
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light"><small>Logins Today</small><br><strong>{{ security_logs|length }}</strong></div></div>
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light"><small>High Risk Events</small><br><strong class="text-danger">{{ high_risk_count }}</strong></div></div>
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light"><small>System Uptime</small><br><strong class="text-success">99.9%</strong></div></div>
+                    <div class="col-md-3"><div class="p-2 border rounded bg-light"><small>Database Integrity</small><br><strong class="text-primary">Verified</strong></div></div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-striped border">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>IP Address</th>
+                                <th>Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in security_logs %}
+                            <tr>
+                                <td><small>{{ log.timestamp }}</small></td>
+                                <td>{{ log.user }}</td>
+                                <td>{{ log.action }}</td>
+                                <td><code>{{ log.ip }}</code></td>
+                                <td>
+                                    <span class="badge {% if log.risk == 'High' %}bg-danger{% elif log.risk == 'Medium' %}bg-warning{% else %}bg-info{% endif %}">
+                                        {{ log.risk }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="text-center text-muted">Audit trail is empty.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center pb-4 text-muted">
+    <small>&copy; 2026 CPA Board Exam Portal</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }} Mock Exam | CPA Portal</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Sticky Header */
+        .exam-header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            /* Added min-height to ensure vertical centering for absolute button */
+            min-height: 72px;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Quit Button Styling - Fixed to Top Left Corner */
+        .btn-quit {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .btn-quit:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        .header-titles h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .header-titles p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .passing-badge {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .badge-label {
+            display: block;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .badge-value {
+            font-size: 18px;
+            font-weight: 800;
+            color: #4ade80; 
+        }
+
+        /* Enhanced Progress Bar Styling */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            position: sticky;
+            top: 72px; /* Sits right under the sticky header */
+            left: 0;
+            z-index: 999;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        #progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #10b981, #34d399);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text-label {
+            position: absolute;
+            right: 20px;
+            top: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+            background: white;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Styling for the Subject Headers in Easy Mode */
+        .subject-header-row {
+            background: #e2e8f0;
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin: 40px 0 20px 0;
+            border-left: 5px solid #1e293b;
+            color: #1e293b;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1e293b;
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Image Styling */
+        .question-image-container {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .question-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border: 2px solid #f1f5f9;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e0;
+        }
+
+        .option-label:has(input[type="radio"]:checked) {
+            background-color: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        input[type="radio"] {
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .footer-action {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px;
+            background: #fff;
+            border-radius: 16px;
+            border: 1px dashed #cbd5e0;
+        }
+
+        .grading-note {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .btn-submit {
+            background-color: #059669;
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(5, 150, 105, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #047857;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="exam-header">
+    <a href="/dashboard" class="btn-quit" onclick="return confirm('Are you sure you want to leave? Your current progress will not be saved.')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M15 18l-6-6 6-6"/></svg>
+        Quit Exam
+    </a>
+
+    <div class="header-content">
+        <div class="header-titles" style="flex-grow: 1; text-align: center;">
+            <h2>{{ subject }}</h2>
+            {# Calculate length only for actual questions #}
+            {% set actual_total = namespace(count=0) %}
+            {% for item in questions %}{% if item is mapping %}{% set actual_total.count = actual_total.count + 1 %}{% endif %}{% endfor %}
+            <p>Mock Exam • {{ actual_total.count }} Questions</p>
+        </div>
+        
+        <div class="passing-badge">
+            <span class="badge-label">Target Score</span>
+            <span class="badge-value">60%</span>
+        </div>
+    </div>
+</div>
+
+<div class="progress-container">
+    <div id="progress-fill"></div>
+    <div class="progress-text-label"><span id="answered-count">0</span> / {{ actual_total.count }} Completed</div>
+</div>
+
+<div class="container">
+    <form action="/exam" method="POST" id="examForm">
+        <input type="hidden" name="subject" value="{{ subject }}">
+
+        {% set ns = namespace(qnum=0) %}
+        {% for q in questions %}
+            {% if q is string %}
+                {# Display the Subject Header #}
+                <div class="subject-header-row">
+                    {{ q }}
+                </div>
+            {% else %}
+                {# Display the Question Card #}
+                {% set ns.qnum = ns.qnum + 1 %}
+                <div class="question-card">
+                    <div class="question-text">
+                        <span>{{ ns.qnum }}.</span>
+                        <span>{{ q.question }}</span>
+                    </div>
+
+                    {% if q.image %}
+                    <div class="question-image-container">
+                        <img src="{{ url_for('static', filename='images/' + q.image) }}" 
+                             class="question-image" 
+                             alt="Question Illustration"
+                             style="width: 500px; max-width: 100%;">
+                    </div>
+                    {% endif %}
+                    <div class="options-list">
+                        {% for key, option in q.options.items() %}
+                        <label class="option-label">
+                            <input type="radio" name="q{{ ns.qnum }}" value="{{ key }}" required onclick="updateProgress({{ actual_total.count }})">
+                            <span class="option-text"><strong>{{ key }}.</strong> {{ option }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="footer-action">
+            <div class="grading-note">
+                <strong>Scoring Metric:</strong><br>
+                <p>$$\text{Score} = \left( \frac{\text{Correct Answers}}{\text{Total Questions}} \right) \times 100$$</p>
+                A minimum of <strong>60%</strong> is required to pass this evaluation.
+            </div>
+            <button type="submit" class="btn-submit" onclick="return confirmSubmission({{ actual_total.count }})">Submit Exam</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function updateProgress(total) {
+        const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+        const percentage = (answered / total) * 100;
+        
+        // Update the bar width
+        document.getElementById('progress-fill').style.width = percentage + "%";
+        
+        // Update the text counter
+        document.getElementById('answered-count').innerText = answered;
+    }
+
+    function confirmSubmission(total) {
+        const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+        if (answered < total) {
+            return confirm(`You have only answered ${answered} out of ${total} questions. Proceed anyway?`);
+        }
+        return confirm("Are you ready to submit your exam for AI analysis?");
+    }
+</script>
+
+</body>
+</html>

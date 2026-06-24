@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CPA Board Exam Portal</title>
+    
+    <style>
+        /* Professional Typography */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --sidebar-width: 280px; 
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --navy-sidebar: #0f172a; 
+            --navy-hover: #1e293b;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-700: #334155;
+            --slate-900: #0f172a;
+            --white: #ffffff;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--slate-50);
+            color: var(--slate-900);
+            display: flex; 
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--navy-sidebar);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            padding: 40px 24px;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 56px;
+            padding-left: 8px;
+        }
+
+        .logo-box {
+            width: 52px; 
+            height: 52px;
+            background: var(--white);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 5px;
+        }
+
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 22px; 
+            letter-spacing: -0.5px;
+            color: var(--white);
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            font-weight: 500;
+            padding: 14px 18px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .nav-link .icon { font-size: 20px; }
+
+        .nav-link:hover {
+            background-color: var(--navy-hover);
+            color: var(--white);
+        }
+
+        .nav-link.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .logout-link {
+            color: #fb7185;
+            margin-top: auto;
+            font-size: 16px;
+        }
+
+        .logout-link:hover {
+            background-color: rgba(244, 63, 94, 0.1);
+            color: #f43f5e;
+        }
+
+        /* MAIN CONTENT AREA */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex-grow: 1;
+            padding: 64px 80px;
+            max-width: 1300px;
+        }
+
+        .welcome-header {
+            margin-bottom: 48px;
+        }
+
+        .welcome-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.025em;
+        }
+
+        .welcome-header h3 {
+            font-weight: 400;
+            color: var(--slate-700);
+            font-size: 18px;
+        }
+
+        /* DASHBOARD GRID */
+        .dashboard-grid {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* THE ACTION CARD */
+        .exam-card {
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 24px;
+            padding: 48px;
+            flex: 1;
+            min-width: 450px;
+            max-width: 600px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+        }
+
+        /* INFO NOTE CARD */
+        .info-card {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 24px;
+            padding: 32px;
+            flex: 0.8;
+            min-width: 300px;
+            max-width: 400px;
+        }
+
+        .info-card h4 {
+            color: var(--primary-dark);
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .info-item span:first-child {
+            font-weight: 600;
+            color: var(--slate-700);
+        }
+
+        .info-item span:last-child {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .grade-note {
+            margin-top: 24px;
+            padding: 16px;
+            background-color: var(--white);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .grade-note p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--slate-700);
+        }
+
+        .pass-text { color: #059669; font-weight: 700; }
+        .fail-text { color: #dc2626; font-weight: 700; }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--slate-700);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 14px;
+            font-size: 17px;
+            background-color: var(--white);
+            color: var(--slate-900);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 14px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* MOBILE RESPONSIVENESS */
+        @media (max-width: 1024px) {
+            .dashboard-grid { flex-direction: column; }
+            .exam-card, .info-card { max-width: 100%; width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+                padding: 20px 10px;
+            }
+            .logo-text, .nav-link span:not(.icon) {
+                display: none;
+            }
+            .main-content {
+                margin-left: 80px;
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-section">
+            <div class="logo-box">
+                <img src="static/images/intelLearnPredictum.png" alt="Logo">
+            </div>
+            <span class="logo-text"> Intel Learn Predictum</span>
+        </div>
+
+        <div class="nav-menu">
+            <a href="/dashboard" class="nav-link active">
+                <span class="icon">🏠</span> <span>Dashboard</span>
+            </a>
+            <a href="/study_habits" class="nav-link">
+                <span class="icon">📊</span> <span>Analyze Habits</span>
+            </a>
+            <a href="/history" class="nav-link">
+                <span class="icon">📜</span> <span>Exam History</span>
+            </a>
+            <a href="/logout" class="nav-link logout-link">
+                <span class="icon">🚪</span> <span>Sign Out</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="welcome-header">
+            <h2>Welcome, {{name}}</h2>
+            <h3>Your journey to becoming a CPA continues here. Select a subject to begin.</h3>
+        </header>
+
+        <div class="dashboard-grid">
+            <section class="exam-card">
+                <form action="/exam" method="GET" id="examForm">
+                    <div class="field-group">
+                        <label for="subject-select">Course Subject</label>
+                        <select name="subject" id="subject-select" required>
+                            <option value="" disabled selected>Select a subject module...</option>
+                            {% for s in subjects %}
+                                <option value="{{s}}">{{s}}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" id="startBtn">Initialize Mock Exam</button>
+                </form>
+            </section>
+
+            <aside class="info-card">
+                <h4><span class="icon">📝</span> CPA Core Subjects</h4>
+                <ul class="info-list">
+                    <li class="info-item"><span>Financial Accounting</span> <span>70 Items</span></li>
+                    <li class="info-item"><span>Advanced Financial</span> <span>70 Items</span></li>
+                    <li class="info-item"><span>Auditing</span> <span>70 Items</span></li>
+                    <li class="info-item"><span>Taxation & Regulation</span> <span>70 Items</span></li>
+                    <li class="info-item"><span>Business Framework</span> <span>70 Items</span></li>
+                    <li class="info-item"><span>Management Advisory</span> <span>70 Items</span></li>
+                </ul>
+
+                <div class="grade-note">
+                    <p><strong>Grading Note:</strong></p>
+                    <p>A score of <span class="pass-text">60% and above</span> is considered a <strong>PASS</strong>.</p>
+                    <p>A score of <span class="fail-text">59% and below</span> is considered a <strong>FAIL</strong>.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        const form = document.getElementById('examForm');
+        const btn = document.getElementById('startBtn');
+
+        form.addEventListener('submit', function() {
+            btn.innerHTML = "Generating Question Bank...";
+            btn.style.opacity = "0.7";
+            btn.style.cursor = "wait";
+        });
+    </script>
+
+</body>
+</html>

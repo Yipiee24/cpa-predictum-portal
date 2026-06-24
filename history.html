@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam History | CPA Review</title>
+    
+    <style>
+        /* Professional Typography & Reset */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Navy Blue Background to match Study Habits page */
+            background-color: #2c3e50; 
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px;
+            line-height: 1.5;
+        }
+
+        .history-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 1000px;
+            padding: 40px;
+            border-radius: 20px; /* Slightly rounder for that modern look */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        /* Top Left Back Button */
+        .top-nav {
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-back:hover {
+            color: #2c3e50;
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+            transform: translateX(-3px);
+        }
+
+        .btn-back svg {
+            margin-right: 8px;
+        }
+
+        /* Header Styling */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .header-sub {
+            font-size: 14px;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        /* Table Design */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid #f1f5f9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 700;
+            padding: 18px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            vertical-align: middle;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fcfdfe;
+        }
+
+        /* Status & Badge Components */
+        .score-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 13px;
+            min-width: 70px;
+        }
+
+        /* Balanced Professional Colors */
+        .high-score { background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+        .mid-score { background-color: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+        .low-score { background-color: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+        .prediction-tag {
+            font-weight: 700;
+            font-size: 12px;
+            color: #64748b;
+            font-style: italic;
+        }
+
+        .algo-badge {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid #bae6fd;
+        }
+
+        .timestamp {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* Footer Link */
+        .btn-bottom-nav {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px !important;
+            color: #94a3b8;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="history-container">
+    <div class="top-nav">
+        <a href="/dashboard" class="btn-back">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="header-section">
+        <div>
+            <h2>Exam History</h2>
+            <p class="header-sub">Student Performance Records</p>
+        </div>
+        <div style="text-align: right;">
+            <span class="header-sub" style="color: #cbd5e1;">Verified Performance Profile</span>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Date & Time</th>
+                    <th>AI Prediction</th>
+                    <th>Analysis Method</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in data %}
+                <tr>
+                    <td style="font-weight: 600; color: #1e293b;">{{row[0]}}</td>
+                    <td>
+                        <span class="score-pill {% if row[1]|int >= 75 %}high-score{% elif row[1]|int >= 50 %}mid-score{% else %}low-score{% endif %}">
+                            {{row[1]}}%
+                        </span>
+                    </td>
+                    <td class="timestamp">{{row[4]}}</td>
+                    <td class="prediction-tag">{{row[2]}}</td>
+                    <td><span class="algo-badge">{{row[3]}}</span></td>
+                </tr>
+                {% endfor %}
+                
+                {% if not data %}
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        No exam records found yet. Start your first mock exam!
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="btn-bottom-nav">
+        <a href="/dashboard" class="btn-back" style="background: transparent; border: none; font-size: 15px;">
+            Return to Dashboard
+        </a>
+    </div>
+</div>
+
+</body>
+</html>
